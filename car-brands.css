@@ -1,0 +1,92 @@
+.car-brands {
+  scroll-margin-top: 96px;
+  padding-block: clamp(40px, 6vw, 72px) clamp(40px, 5vw, 64px);
+}
+
+.car-brands > h2 {
+  margin: 0 0 clamp(20px, 3vw, 32px);
+}
+
+.car-brands .car-brands__list {
+  --brand-columns: 7;
+  --brand-gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--brand-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.car-brands__list > li {
+  flex: 0 0 calc((100% + var(--brand-gap)) / var(--brand-columns) - var(--brand-gap));
+  min-width: 0;
+}
+
+.car-brands a.car-brands__link {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 108px;
+  height: 100%;
+  padding: 10px 4px;
+  border: 1px solid var(--ja-line, #e4e4e2);
+  border-radius: var(--ja-radius-sm, 10px);
+  background: var(--ja-surface, #fff);
+  color: var(--ja-ink, #171717);
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.car-brands__logo {
+  display: grid;
+  place-items: center;
+  width: min(108px, 100%);
+  height: 58px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.car-brands .car-brands__logo img {
+  display: block;
+  width: 100%;
+  height: 48px;
+  object-fit: contain;
+}
+
+.car-brands a.car-brands__link:hover,
+.car-brands a.car-brands__link:focus-visible {
+  border-color: var(--ja-orange, #c74610);
+}
+
+.car-brands a.car-brands__link:focus-visible {
+  outline: 2px solid var(--ja-orange, #c74610);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1040px) {
+  .car-brands .car-brands__list { --brand-columns: 5; }
+}
+
+@media (max-width: 620px) {
+  .car-brands .car-brands__list {
+    --brand-columns: 3;
+    --brand-gap: 8px;
+  }
+
+  .car-brands a.car-brands__link {
+    min-height: 94px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .car-brands__logo { height: 50px; }
+  .car-brands .car-brands__logo img { height: 40px; }
+}
