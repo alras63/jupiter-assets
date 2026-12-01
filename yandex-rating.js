@@ -10,6 +10,7 @@
       badge.width = "150";
       badge.height = "50";
       badge.style.border = "0";
+      badge.style.borderRadius = "5px";
       badge.loading = "lazy";
       link.replaceWith(badge);
     });
